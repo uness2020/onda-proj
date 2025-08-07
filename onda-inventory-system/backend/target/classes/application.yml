@@ -1,0 +1,84 @@
+server:
+  port: 8081
+  ssl:
+    enabled: false # Set to true in production with proper certificates
+
+spring:
+  application:
+    name: onda-inventory-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/onda_inventory?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update # Use update to preserve existing data
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      
+  mail:
+    host: smtp.gmail.com # Configure your SMTP server
+    port: 587
+    username: ondaa2106@gmail.com
+    password: mtsz fxgt cbqg mzat
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# JWT Configuration
+jwt:
+  secret: OndaInventorySystemSecretKey2024!@#$%^&*()_+
+  expiration: 86400000 # 24 hours in milliseconds
+  
+# File Upload Configuration
+file:
+  upload:
+    dir: ./uploads/
+    max-size: 10485760 # 10MB in bytes
+    
+# Logging Configuration
+logging:
+  level:
+    com.onda.inventory: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/onda-inventory.log
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:3001
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# Application specific settings
+app:
+  admin:
+    email: test@onda.ma
+  notifications:
+    enabled: true
+  reports:
+    temp-dir: ./temp/reports/
+  mail:
+    enabled: true # Set to true to enable email notifications
+    from: noreply@onda.ma
+    admin:
+      email: ondaa2106@gmail.com # Gmail address where notifications will be sent
